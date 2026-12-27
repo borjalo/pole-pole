@@ -27,8 +27,8 @@ To learn more about Next.js, take a look at the following resources:
 
 You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
 
-## Deploy on Vercel
+## Deploy
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+The site is a static export (`yarn build` writes `out/`) served by the Cloudflare Worker `pole-pole`. The Worker lives in the `worker/` workspace: `worker/index.ts` answers `/api/events` (the contact form, sent on to LogSnag) and serves every other path from `out/`; `worker/cloudflare.config.ts` holds its settings. It is a separate workspace because cf does not build projects that depend on Next.js before 16.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+`yarn deploy` builds the site and runs `cf deploy` in `worker/`. The Worker needs the secret `LOGSNAG_API_TOKEN`; set it once with `yarn workspace pole-pole-worker wrangler secret put LOGSNAG_API_TOKEN --name pole-pole`, which prompts for the value (cf refuses to deploy while it is missing).

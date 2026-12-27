@@ -2,11 +2,15 @@
   "name": "pole-pole",
   "version": "0.1.0",
   "private": true,
+  "workspaces": [
+    "worker"
+  ],
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "next build && next export",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "deploy": "yarn build && yarn workspace pole-pole-worker deploy"
   },
   "dependencies": {
     "@headlessui/react": "^1.7.4",

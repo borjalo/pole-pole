@@ -37,3 +37,8 @@ next-env.d.ts
 
 # env files
 .env
+
+# cloudflare
+.cloudflare/
+.wrangler/
+/worker/node_modules
